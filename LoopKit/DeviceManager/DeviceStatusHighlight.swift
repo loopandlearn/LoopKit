@@ -20,6 +20,7 @@ public protocol DeviceStatusHighlight: Codable, Sendable {
 public typealias DeviceStatusHighlightState = DeviceStatusElementState
 
 public enum DeviceStatusElementState: String, Codable, Sendable {
+    case busy
     case critical
     case normalCGM
     case normalPump
@@ -27,6 +28,8 @@ public enum DeviceStatusElementState: String, Codable, Sendable {
 
     public var localizedDescription: String {
         switch self {
+        case .busy:
+            return LocalizedString("Device Status Busy", comment: "Accessibility label for device status busy state")
         case .critical:
             return LocalizedString("Device Status Critical", comment: "Accessibility label for device status critical state")
         case .normalCGM, .normalPump:
